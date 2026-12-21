@@ -1,0 +1,35 @@
+{
+  "name": "aql-25-sampling-calculator",
+  "version": "1.0.0",
+  "description": "Zero-dependency ISO 2859-1 / ANSI ASQ Z1.4 single sampling plan calculator (General Levels I–III, AQL 0.65–6.5 with exact arrow resolution) for pre-shipment quality inspections.",
+  "type": "module",
+  "main": "./index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./index.mjs",
+      "types": "./index.d.ts"
+    }
+  },
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
+  "keywords": [
+    "aql",
+    "aql-2.5",
+    "iso-2859-1",
+    "ansi-asq-z1.4",
+    "quality-control",
+    "pre-shipment-inspection",
+    "acceptance-sampling",
+    "china-sourcing",
+    "manufacturing-qc"
+  ],
+  "homepage": "https://chinasourcingadvisory.com/guides/aql-pre-shipment-inspection",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sxdhit/aql-25-sampling-calculator.git"
+  },
+  "author": "China Sourcing Advisory (https://chinasourcingadvisory.com)",
+  "license": "MIT"
+}
