@@ -2,8 +2,9 @@
 
 Zero-dependency **JavaScript / TypeScript** and **Python** calculator for **ISO 2859-1 (ANSI/ASQ Z1.4)** single sampling plans under normal inspection — covering General Inspection Levels **I, II, and III**, lot sizes **2 to 500,001+**, and exact Table 2-A arrow resolution across **AQL 0.65, 1.0, 1.5, 2.5, 4.0, and 6.5**.
 
-> **Try the free online browser calculator (zero login, instant Ac/Re results):**  
-> [Free ISO 2859-1 AQL 2.5 Pre-Shipment Inspection Calculator — China Sourcing Advisory](https://chinasourcingadvisory.com/guides/aql-pre-shipment-inspection)
+> **Try the free online browser calculators (zero login, instant Ac/Re results):**  
+> - [Live GitHub Pages Demo](https://sxdhit.github.io/aql-25-sampling-calculator/)  
+> - [Full ISO 2859-1 AQL 2.5 Pre-Shipment Inspection Calculator — China Sourcing Advisory](https://chinasourcingadvisory.com/guides/aql-pre-shipment-inspection)
 
 ## Standard Level II Quick Reference (Normal Inspection)
 

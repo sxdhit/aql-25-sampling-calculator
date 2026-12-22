@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ISO 2859-1 AQL 2.5 Sampling Calculator — Free Browser Tool</title>
+  <meta name="description" content="Free, zero-dependency ISO 2859-1 (ANSI/ASQ Z1.4) single sampling calculator for pre-shipment inspections. Levels I-III, AQL 0.65-6.5, exact Table 2-A arrows." />
+  <style>
+    :root { --navy:#0f2537; --slate:#334155; --muted:#64748b; --bg:#f8fafc; --card:#ffffff; --border:#cbd5e1; --ok:#065f46; --ok-bg:#ecfdf5; --gold:#9a6b15; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--navy); line-height:1.55; }
+    .wrap { max-width:820px; margin:0 auto; padding:32px 20px 56px; }
+    header { margin-bottom:24px; }
+    .eyebrow { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin:0 0 6px; }
+    h1 { font-size:clamp(1.5rem,3vw,2.1rem); margin:0 0 8px; line-height:1.2; }
+    .sub { color:var(--slate); margin:0; font-size:15px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:22px; margin-bottom:20px; box-shadow:0 1px 2px rgba(15,37,55,.04); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; }
+    label { display:block; font-weight:600; font-size:13px; margin-bottom:6px; color:var(--slate); }
+    input[type="number"], select { width:100%; padding:10px 12px; font-size:15px; border:1px solid #94a3b8; border-radius:8px; background:#fff; color:var(--navy); }
+    .presets { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+    .presets button { padding:5px 10px; font-size:12px; background:#f1f5f9; color:var(--slate); border:1px solid var(--border); border-radius:6px; cursor:pointer; }
+    .kpi { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-top:18px; }
+    .tile { background:var(--ok-bg); border:1px solid #a7f3d0; border-radius:8px; padding:12px 14px; }
+    .tile .k { font-size:12px; color:#047857; font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+    .tile .v { font-size:24px; font-weight:700; color:var(--ok); margin-top:2px; }
+    .note { margin-top:12px; font-size:13px; color:var(--slate); background:#f1f5f9; padding:10px 12px; border-radius:8px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; margin-top:8px; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #e2e8f0; }
+    th { background:#f1f5f9; font-weight:600; font-size:13px; }
+    tr.active td { background:#ecfdf5; font-weight:600; }
+    h3 { font-size:16px; margin:0 0 10px; }
+    ul.links { margin:0; padding-left:18px; }
+    ul.links li { margin-bottom:6px; font-size:14px; }
+    a { color:#0b4f8a; }
+    footer { font-size:13px; color:var(--muted); margin-top:24px; }
+    code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:.92em; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="eyebrow">Open-Source Utility &middot; ISO 2859-1 / ANSI ASQ Z1.4</p>
+      <h1>AQL 2.5 Pre-Shipment Sampling Calculator</h1>
+      <p class="sub">Instant single-sampling plans for normal inspection across General Inspection Levels I, II, and III, with exact Table 2-A up/down arrow resolution and 100% inspection caps for small lots.</p>
+    </header>
+
+    <section class="card" aria-label="AQL calculator">
+      <div class="grid">
+        <div>
+          <label for="lot-size">Order lot size (units)</label>
+          <input id="lot-size" type="number" min="1" step="1" value="1000" />
+        </div>
+        <div>
+          <label for="level">Inspection level</label>
+          <select id="level">
+            <option value="I">Level I (Reduced sample)</option>
+            <option value="II" selected>Level II (Standard default)</option>
+            <option value="III">Level III (Tighter sample)</option>
+          </select>
+        </div>
+        <div>
+          <label for="aql">AQL limit (single threshold)</label>
+          <select id="aql">
+            <option value="0.65">0.65</option>
+            <option value="1.0">1.0</option>
+            <option value="1.5">1.5</option>
+            <option value="2.5" selected>2.5 (Typical Major)</option>
+            <option value="4.0">4.0 (Typical Minor)</option>
+            <option value="6.5">6.5</option>
+          </select>
+        </div>
+      </div>
+      <div class="presets">
+        <button type="button" data-lot="50">50 pcs (arrow test)</button>
+        <button type="button" data-lot="300">300 pcs</button>
+        <button type="button" data-lot="1000">1,000 pcs</button>
+        <button type="button" data-lot="3000">3,000 pcs</button>
+        <button type="button" data-lot="10000">10,000 pcs</button>
+      </div>
+
+      <div id="output" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h3>Standard Level II Quick Reference (Normal Inspection)</h3>
+      <table>
+        <thead>
+          <tr><th>Lot Size</th><th>Code</th><th>Sample (n)</th><th>Major AQL 2.5 (Ac / Re)</th><th>Minor AQL 4.0 (Ac / Re)</th></tr>
+        </thead>
+        <tbody id="ref-body"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h3>Pre-shipment QC guides &amp; open-source repo</h3>
+      <ul class="links">
+        <li><a href="https://chinasourcingadvisory.com/guides/aql-pre-shipment-inspection">Interactive AQL 2.5 Guide &amp; Critical / Major / Minor Defect Checklist</a></li>
+        <li><a href="https://chinasourcingadvisory.com/services/quality-inspection">Pre-Shipment Quality Inspection &amp; Loading Supervision (Guangdong)</a></li>
+        <li><a href="https://chinasourcingadvisory.com/guides/verify-business-license-uscc">Free China USCI / USCC Business License &amp; Shipping Checker</a></li>
+        <li><a href="https://chinasourcingadvisory.com/guides/guangzhou-sourcing-agent">Guangzhou Sourcing Agent: Pearl River Delta Clusters &amp; Fixed Fees</a></li>
+        <li><a href="https://github.com/sxdhit/aql-25-sampling-calculator">Source code on GitHub (MIT License, JS/TS + Python)</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      Maintained by <a href="https://chinasourcingadvisory.com">China Sourcing Advisory</a> (Guangzhou, China). Powered directly by <code>./index.mjs</code> &middot; MIT License.
+    </footer>
+  </main>
+
+  <script type="module">
+    import { calculateAqlPlan, LOT_SIZE_BANDS, SAMPLE_SIZES } from "./index.mjs";
+
+    const lotEl = document.getElementById("lot-size");
+    const levelEl = document.getElementById("level");
+    const aqlEl = document.getElementById("aql");
+    const outEl = document.getElementById("output");
+    const refBody = document.getElementById("ref-body");
+
+    function update() {
+      const lot = Number(lotEl.value);
+      const level = levelEl.value;
+      const aql = aqlEl.value;
+      const plan = calculateAqlPlan(lot, level, aql);
+      if (!plan.ok) {
+        const p = document.createElement("p");
+        p.className = "note";
+        p.textContent = plan.message;
+        outEl.replaceChildren(p);
+        return;
+      }
+      const notes = [];
+      if (plan.arrowAdjusted) {
+        notes.push(`Table 2-A arrow applied: nominal code letter ${plan.nominalCodeLetter} (${plan.nominalSampleSize} pcs) shifted to effective code letter ${plan.effectiveCodeLetter}.`);
+      }
+      if (plan.fullInspection) {
+        notes.push(`Because the sampling plan requires >= the entire lot, inspect all ${plan.lotSize} units (100% inspection).`);
+      }
+      notes.push(`Typical buyer export default: Critical 0/1, Major AQL 2.5, Minor AQL 4.0 — always lock defect definitions against an approved golden sample before production.`);
+
+      outEl.innerHTML = `
+        <div class="kpi">
+          <div class="tile"><div class="k">Sample Size (n)</div><div class="v">${plan.sampleSize.toLocaleString()}</div></div>
+          <div class="tile"><div class="k">Accept (Ac)</div><div class="v">${plan.ac}</div></div>
+          <div class="tile"><div class="k">Reject (Re)</div><div class="v">${plan.re}</div></div>
+          <div class="tile"><div class="k">Code Letter</div><div class="v">${plan.effectiveCodeLetter}${plan.arrowAdjusted ? "*" : ""}</div></div>
+        </div>
+        <div class="note">${notes.join(" ")}</div>
+      `;
+
+      refBody.replaceChildren();
+      for (const band of LOT_SIZE_BANDS.slice(5, 13)) {
+        const refLot = band.max === Number.POSITIVE_INFINITY ? band.min : band.max;
+        const major = calculateAqlPlan(refLot, "II", "2.5");
+        const minor = calculateAqlPlan(refLot, "II", "4.0");
+        const tr = document.createElement("tr");
+        if (lot >= band.min && lot <= band.max) tr.className = "active";
+        const label = band.max === Number.POSITIVE_INFINITY ? `${band.min.toLocaleString()}+` : `${band.min.toLocaleString()} - ${band.max.toLocaleString()}`;
+        tr.innerHTML = `<td>${label}</td><td>${band.II}</td><td>${SAMPLE_SIZES[band.II].toLocaleString()}</td><td>${major.ac} / ${major.re}${major.arrowAdjusted ? "*" : ""}</td><td>${minor.ac} / ${minor.re}${minor.arrowAdjusted ? "*" : ""}</td>`;
+        refBody.appendChild(tr);
+      }
+    }
+
+    [lotEl, levelEl, aqlEl].forEach((el) => el.addEventListener("input", update));
+    document.querySelectorAll("[data-lot]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        lotEl.value = btn.getAttribute("data-lot");
+        update();
+      });
+    });
+    update();
+  </script>
+</body>
+</html>
